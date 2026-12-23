@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>StarNavi — 天体観測・方角ナビ</title>
+  <meta name="description" content="オフライン天体計算・無料気象API連携の天体観測・方角ナビゲーションPWAWebアプリ" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="background-color" content="#000000" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="StarNavi" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <h1 class="visually-hidden">StarNavi 天体観測・方角ナビゲーション</h1>
+
+  <div class="app-shell">
+    <!-- Top Fixed Bar (~10-12%): Cloud, Wind, Moon Age, Sunset/Sunrise -->
+    <button type="button" id="top-bar-toggle" class="top-bar" aria-expanded="false" aria-controls="sheet-weather" aria-label="気象・月情報パネルを開く">
+      <div class="top-metrics">
+        <div class="metric-chip">
+          <span class="metric-label">雲量</span>
+          <span class="metric-value tabular" id="top-cloud">--%</span>
+        </div>
+        <div class="metric-chip">
+          <span class="metric-label">風速</span>
+          <span class="metric-value tabular" id="top-wind">--<small>m/s</small></span>
+        </div>
+        <div class="metric-chip">
+          <span class="metric-label">月齢</span>
+          <span class="metric-value tabular" id="top-moon">
+            <svg id="top-moon-svg" class="top-moon-svg" viewBox="0 0 24 24" aria-hidden="true"></svg>
+            <span id="top-moon-age">--</span>
+          </span>
+        </div>
+        <div class="metric-chip">
+          <span class="metric-label" id="top-sun-label">日入/出</span>
+          <span class="metric-value tabular" id="top-sun">--:--</span>
+        </div>
+      </div>
+      <svg class="top-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="6 9 12 15 18 9"></polyline>
+      </svg>
+    </button>
+
+    <!-- Center Main Stage (~70-75%): Sky Map, AR Feed, Directional Nav Compass -->
+    <main class="map-stage" id="map-stage">
+      <video id="ar-video" playsinline muted autoplay></video>
+      <canvas id="sky-canvas" aria-label="インタラクティブ星空マップ"></canvas>
+
+      <!-- Subtle Corner Readout -->
+      <div class="hud-readout" aria-hidden="true">
+        <div class="hud-readout-row" id="hud-dir">S 180° / +28°</div>
+        <div class="hud-readout-row" id="hud-loc-time">東京 · --:--</div>
+      </div>
+
+      <!-- Quick Action Corner Pills -->
+      <div class="hud-badge">
+        <button type="button" class="mini-pill-btn" id="btn-hud-fov" title="視野リセット">FOV 76°</button>
+        <button type="button" class="mini-pill-btn" id="btn-hud-ar" title="ARカメラ背景切替">AR</button>
+      </div>
+
+      <!-- Active Target Directional Navigation Banner -->
+      <div id="nav-banner" class="nav-banner" hidden>
+        <div class="nav-banner-main">
+          <div class="nav-target-title">
+            <span id="nav-target-name">シリウス</span>
+            <span id="nav-status-tag" class="nav-status-tag">誘導中</span>
+          </div>
+          <div class="nav-target-coords tabular">
+            <span id="nav-target-pos">SE 132° / 高度 28°</span>
+            <span id="nav-target-delta">左 12°・上 4°</span>
+          </div>
+        </div>
+        <div class="nav-banner-actions">
+          <button type="button" id="btn-nav-center" class="icon-mini-btn" title="対象を画面中央へ" aria-label="対象を中央表示">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="7"></circle>
+              <line x1="12" y1="2" x2="12" y2="6"></line>
+              <line x1="12" y1="18" x2="12" y2="22"></line>
+              <line x1="2" y1="12" x2="6" y2="12"></line>
+              <line x1="18" y1="12" x2="22" y2="12"></line>
+            </svg>
+          </button>
+          <button type="button" id="btn-nav-clear" class="icon-mini-btn" title="ナビ終了" aria-label="方角ナビを終了">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Calm Non-Blocking Toast -->
+      <div id="status-toast" class="status-toast" role="status" aria-live="polite"></div>
+    </main>
+
+    <!-- Bottom Thumb Operation Dock (~12-15%): Exactly 4 buttons -->
+    <nav class="bottom-dock" aria-label="メイン操作ドック">
+      <button type="button" id="dock-layers" class="dock-btn" aria-controls="sheet-layers" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+          <polyline points="2 12 12 17 22 12"></polyline>
+          <polyline points="2 17 12 22 22 17"></polyline>
+        </svg>
+        <span>レイヤー</span>
+      </button>
+
+      <button type="button" id="dock-search" class="dock-btn" aria-controls="sheet-search" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <span>天体検索</span>
+      </button>
+
+      <button type="button" id="dock-track" class="dock-btn dock-btn-track" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"></circle>
+          <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+        </svg>
+        <span id="dock-track-label">追尾</span>
+      </button>
+
+      <button type="button" id="dock-red" class="dock-btn dock-btn-red" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <span>赤色モード</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Shared Sheet Backdrop -->
+  <div id="sheet-backdrop" class="sheet-backdrop"></div>
+
+  <!-- Top Expandable Sheet: Weather, Moon & RainViewer Radar -->
+  <section id="sheet-weather" class="sheet sheet-top" aria-label="気象・月情報詳細" aria-hidden="true">
+    <div class="sheet-header">
+      <h2 class="sheet-title">気象・月・雨雲情報</h2>
+      <div class="btn-row">
+        <button type="button" id="btn-weather-refresh" class="btn btn-sm">更新</button>
+        <button type="button" class="sheet-close" data-close-sheet aria-label="閉じる">✕</button>
+      </div>
+    </div>
+    <div class="sheet-body">
+      <div class="section-block">
+        <div class="section-head">
+          <span class="section-label">現在の観測コンディション</span>
+          <span class="section-meta" id="weather-status-text">取得待機中</span>
+        </div>
+        <div class="stat-grid-4 tabular">
+          <div class="stat-cell"><span class="k">雲量</span><span class="v" id="wx-cloud">--%</span></div>
+          <div class="stat-cell"><span class="k">風速</span><span class="v" id="wx-wind">--</span></div>
+          <div class="stat-cell"><span class="k">降水量</span><span class="v" id="wx-precip">--</span></div>
+          <div class="stat-cell"><span class="k">気温</span><span class="v" id="wx-temp">--</span></div>
+        </div>
+        <div id="cloud-sparkline" class="cloud-sparkline" aria-label="今後12時間の雲量推移"></div>
+      </div>
+
+      <div class="section-block">
+        <div class="section-head">
+          <span class="section-label">月・太陽（オフライン計算）</span>
+          <span class="section-meta" id="moon-phase-name">--</span>
+        </div>
+        <div class="stat-grid-4 tabular">
+          <div class="stat-cell"><span class="k">月齢</span><span class="v" id="wx-moon-age">--</span></div>
+          <div class="stat-cell"><span class="k">輝面率</span><span class="v" id="wx-moon-illum">--%</span></div>
+          <div class="stat-cell"><span class="k">日の入</span><span class="v" id="wx-sunset">--:--</span></div>
+          <div class="stat-cell"><span class="k">日の出</span><span class="v" id="wx-sunrise">--:--</span></div>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <div class="section-head">
+          <span class="section-label">雨雲レーダー（過去2時間）</span>
+          <div class="btn-row">
+            <button type="button" class="btn btn-sm" id="btn-radar-z5">Z5</button>
+            <button type="button" class="btn btn-sm btn-primary" id="btn-radar-z6">Z6</button>
+            <button type="button" class="btn btn-sm" id="btn-radar-z7">Z7</button>
+          </div>
+        </div>
+        <div class="radar-frame-wrap">
+          <canvas id="radar-canvas" aria-label="RainViewer 雨雲レーダー（Universal Blue・最大ズーム7）"></canvas>
+          <div id="radar-status-overlay" class="radar-status-overlay">レーダー待機中…</div>
+        </div>
+        <div class="radar-controls">
+          <button type="button" id="btn-radar-prev" class="icon-mini-btn" aria-label="前の時刻">‹</button>
+          <button type="button" id="btn-radar-play" class="btn btn-sm btn-primary" style="min-width: 62px;">再生</button>
+          <button type="button" id="btn-radar-next" class="icon-mini-btn" aria-label="次の時刻">›</button>
+          <input type="range" id="radar-slider" min="0" max="0" value="0" aria-label="レーダー時刻スライダー" />
+          <span id="radar-time-label" class="radar-time-label">--:--</span>
+        </div>
+        <div class="section-meta" id="radar-note">Universal Blue配色・過去2時間データのみ表示（最大ズーム7）</div>
+      </div>
+
+      <div class="section-block">
+        <div class="section-head">
+          <span class="section-label">光害レベル目安</span>
+          <span class="section-meta" id="lp-level-label">未設定（参考表示）</span>
+        </div>
+        <div class="section-meta" id="lp-status-note">外部タイルAPIへの無断直リンクは行っていません。「レイヤー」設定から任意の静的画像またはXYZタイルURLを指定できます。</div>
+      </div>
+
+      <div class="credit-footer">
+        <div>Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo.com</a></div>
+        <div>Radar tiles by <a href="https://www.rainviewer.com/api.html" target="_blank" rel="noopener noreferrer">RainViewer</a> (past 2h, Universal Blue, max zoom 7)</div>
+        <div>天体位置計算: Astronomy Engine (MIT License) — 端末内オフライン計算</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Layers, Camera, WakeLock, Location, Sensor Calibration Sheet -->
+  <section id="sheet-layers" class="sheet" aria-label="レイヤーと設定" aria-hidden="true">
+    <div class="sheet-header">
+      <h2 class="sheet-title">レイヤー・観測設定</h2>
+      <button type="button" class="sheet-close" data-close-sheet aria-label="閉じる">✕</button>
+    </div>
+    <div class="sheet-body">
+      <div class="section-block">
+        <div class="section-head">
+          <span class="section-label">星空マップ・オーバーレイ</span>
+        </div>
+
+        <div class="control-row">
+          <div class="control-info">
+            <div class="control-title">雲量レイヤー</div>
+            <div class="control-desc">Open-Meteo 雲量（%）を半透明テクスチャで再現</div>
+          </div>
+          <label class="switch"><input type="checkbox" id="toggle-cloud" checked /><span class="switch-slider"></span></label>
+        </div>
+        <div class="slider-row"><span>透過度</span><input type="range" id="opacity-cloud" min="0" max="100" value="48" /><span class="tabular" id="opacity-cloud-val">48%</span></div>
+
+        <div class="control-row" style="margin-top:4px;">
+          <div class="control-info">
+            <div class="control-title">雨雲レーダー（周辺方角）</div>
+            <div class="control-desc">RainViewer 過去2時間タイルを右下に方位連動表示</div>
+          </div>
+          <label class="switch"><input type="checkbox" id="toggle-radar" /><span class="switch-slider"></span></label>
+        </div>
+        <div class="slider-row"><span>透過度</span><input type="range" id="opacity-radar" min="0" max="100" value="78" /><span class="tabular" id="opacity-radar-val">78%</span></div>
+
+        <div class="control-row" style="margin-top:4px;">
+          <div class="control-info">
+            <div class="control-title">光害レイヤー</div>
+            <div class="control-desc">初期値：地平線付近の参考スカイグロー（または任意画像）</div>
+          </div>
+          <label class="switch"><input type="checkbox" id="toggle-lp" checked /><span class="switch-slider"></span></label>
+        </div>
+        <div class="slider-row"><span>透過度</span><input type="range" id="opacity-lp" min="0" max="100" value="35" /><span class="tabular" id="opacity-lp-val">35%</span></div>
+      </div>
+
+      <div class="section-block">
+        <div class="section-head">
+          <span class="section-label">光害カスタムソース設定（任意）</span>
+        </div>
+        <input type="url" id="input-lp-tile-url" class="text-input" placeholder="任意XYZタイルURL例: https://.../tile/{z}/{x}/{y}.png" />
+        <div class="btn-row">
+          <button type="button" id="btn-lp-save-url" class="btn btn-sm btn-primary">URL適用</button>
+          <label class="btn btn-sm file-btn">静的画像読込<input type="file" id="input-lp-file" accept="image/*" /></label>
+          <button type="button" id="btn-lp-clear" class="btn btn-sm">クリア</button>
+        </div>
+        <div class="section-meta">※外部タイルAPIへの無断直リンクを避けるため、初期状態は空（参考表示）です。</div>
+      </div>
+
+      <div class="section-block">
+        <div class="section-head">
+          <span class="section-label">端末機能・AR・スリープ防止</span>
+        </div>
+        <div class="control-row">
+          <div class="control-info">
+            <div class="control-title">ARカメラ背景</div>
+            <div class="control-desc" id="ar-desc">背面カメラ映像に星空を重ね表示（要HTTPS・権限）</div>
+          </div>
+          <label class="switch"><input type="checkbox" id="toggle-ar" /><span class="switch-slider"></span></label>
+        </div>
+        <div class="control-row" id="wakelock-row">
+          <div class="control-info">
+            <div class="control-title">画面スリープ防止</div>
+            <div class="control-desc" id="wakelock-desc">Screen Wake Lock API（観測中の消灯防止）</div>
+          </div>
+          <label class="switch"><input type="checkbox" id="toggle-wakelock" /><span class="switch-slider"></span></label>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-sm" id="btn-face-n">北 N</button>
+          <button type="button" class="btn btn-sm" id="btn-face-e">東 E</button>
+          <button type="button" class="btn btn-sm" id="btn-face-s">南 S</button>
+          <button type="button" class="btn btn-sm" id="btn-face-w">西 W</button>
+          <button type="button" class="btn btn-sm" id="btn-face-z">天頂</button>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <div class="section-head">
+          <span class="section-label">観測地点（GPS / 手動設定）</span>
+          <button type="button" id="btn-gps" class="btn btn-sm btn-primary">GPS取得</button>
+        </div>
+        <select id="select-city" class="select-input" aria-label="主要都市プリセット"></select>
+        <div class="inline-2col">
+          <input type="number" step="0.0001" id="input-lat" class="text-input tabular" placeholder="緯度 (例: 35.6762)" aria-label="緯度" />
+          <input type="number" step="0.0001" id="input-lon" class="text-input tabular" placeholder="経度 (例: 139.6503)" aria-label="経度" />
+        </div>
+        <div class="btn-row">
+          <button type="button" id="btn-apply-coords" class="btn btn-sm">緯度・経度を適用</button>
+          <span class="section-meta" id="loc-status-text" style="align-self:center;"></span>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <div class="section-head">
+          <span class="section-label">コンパス補正（磁北 / 真北）</span>
+          <span class="section-meta tabular" id="compass-offset-val">0°</span>
+        </div>
+        <div class="slider-row">
+          <span>-30°</span>
+          <input type="range" id="slider-compass-offset" min="-30" max="30" step="0.5" value="0" />
+          <span>+30°</span>
+        </div>
+        <div class="note-box">
+          日本の多くの地域では磁北が真北から西に約6〜9°ずれています。iOS系ブラウザでは磁北基準となるため、必要に応じて +7°〜+8° 程度の補正をお試しください。精度が低下した際は端末を空中で「8の字」に数回ゆっくり動かしてください。
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" id="btn-open-licenses" class="btn" style="flex:1;">カタログ情報・ライセンス表記</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Celestial Search & Visible Objects Sheet -->
+  <section id="sheet-search" class="sheet" aria-label="天体検索・方角ナビ" aria-hidden="true">
+    <div class="sheet-header">
+      <h2 class="sheet-title">天体検索・方角ナビ</h2>
+      <button type="button" class="sheet-close" data-close-sheet aria-label="閉じる">✕</button>
+    </div>
+    <div class="sheet-body">
+      <input type="search" id="search-input" class="text-input" placeholder="日本語名・英語名・M番号で検索（例: オリオン、M31、木星）" />
+
+      <div class="filter-chips" role="tablist" aria-label="分類フィルタ">
+        <button type="button" class="chip active" data-cat="all">すべて</button>
+        <button type="button" class="chip" data-cat="planet">惑星・月</button>
+        <button type="button" class="chip" data-cat="dso">星雲・銀河</button>
+        <button type="button" class="chip" data-cat="constellation">星座</button>
+        <button type="button" class="chip" data-cat="star">恒星</button>
+      </div>
+
+      <div class="control-row">
+        <span class="section-meta" id="search-count-label">計算中…</span>
+        <label style="display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--text-secondary);cursor:pointer;">
+          <input type="checkbox" id="toggle-above-horizon" checked />
+          地平線より上（高度 &gt; 0°）のみ
+        </label>
+      </div>
+
+      <div id="search-list" class="search-list" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- License / Accuracy / HTTPS Info Modal -->
+  <div id="modal-licenses" class="modal-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="modal-licenses-title">
+    <div class="modal-card">
+      <div class="sheet-header">
+        <h3 id="modal-licenses-title" class="sheet-title">ライセンス・精度・動作条件</h3>
+        <button type="button" id="btn-close-licenses" class="sheet-close" aria-label="閉じる">✕</button>
+      </div>
+      <div class="modal-body">
+        <h4>内蔵天体カタログ</h4>
+        <p id="modal-catalog-stats">読み込み中…</p>
+        <p>座標系: <strong>J2000.0</strong>（平均赤道座標）。将来的な <strong>HYG Database</strong> や <strong>OpenNGC</strong> への差し替え・拡張を想定したJSONスキーマで実装しています。</p>
+
+        <h4>計算エンジンと精度の目安</h4>
+        <p><strong>Astronomy Engine</strong>（MIT License, Copyright © 2019–2023 Don Cross）を端末内に同梱し、完全オフラインで計算しています。</p>
+        <ul>
+          <li>太陽・月・惑星：VSOP87 / NOVAS ベースで概ね ±1分角程度</li>
+          <li>恒星・DSO：J2000.0座標を <code>Rotation_EQJ_EQD</code> で歳差・章動補正し大気差込みで地平座標変換（2026年時点での歳差約0.36°を自動補正済）。固有運動は未考慮のため、一部近距離恒星で最大数秒角〜1分角程度の差が生じる場合があります。</li>
+        </ul>
+
+        <h4>外部データ出典（無料API）</h4>
+        <ul>
+          <li>気象データ：<strong>Weather data by Open-Meteo.com</strong>（APIキー不要・非商用無料）</li>
+          <li>雨雲レーダー：<strong>RainViewer API</strong>（過去2時間・Universal Blue配色・最大ズーム7のみ使用。nowcast・satelliteは不使用）</li>
+          <li>光害レイヤー：無断直リンクを避け、ユーザー任意の画像・URL設定方式を採用</li>
+        </ul>
+
+        <h4>HTTPS・権限・オフライン動作について</h4>
+        <ul>
+          <li>Service Worker / 位置情報 / 方位センサー / カメラAR / Screen Wake Lock は <strong>HTTPS環境</strong>（または localhost）が前提です。</li>
+          <li>非HTTPS環境や権限未許可時はアプリを落とさず、手動緯度経度・手動ドラッグ操作モードへ自動移行します。</li>
+          <li>電波圏外でも天体計算・検索・方角ナビは100%動作し、気象情報は最終取得時刻付きキャッシュまたは「取得不可」と静かに表示します。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts (all bundled locally for full offline PWA support) -->
+  <script src="./vendor/astronomy.browser.min.js"></script>
+  <script src="./js/catalog.js"></script>
+  <script src="./js/astro.js"></script>
+  <script src="./js/sensors.js"></script>
+  <script src="./js/weather.js"></script>
+  <script src="./js/radar-view.js"></script>
+  <script src="./js/map-canvas.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

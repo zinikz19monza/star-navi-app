@@ -1,0 +1,2537 @@
+{
+  "schemaVersion": "1.0.0",
+  "epoch": "J2000.0",
+  "extensibleFor": [
+    "HYG Database",
+    "OpenNGC"
+  ],
+  "license": "Public domain astronomical coordinates (compiled reference values)",
+  "notes": "初期内蔵カタログ（J2000.0平均赤道座標）。実行時に Astronomy Engine の Rotation_EQJ_EQD で歳差・章動補正を行い、大気差込みの地平座標へ変換します。",
+  "stars": [
+    {
+      "id": "alp_cma",
+      "nameJa": "シリウス",
+      "nameEn": "Sirius (α CMa)",
+      "con": "CMa",
+      "ra": 6.752472,
+      "dec": -16.716111,
+      "mag": -1.46,
+      "spec": "A1V",
+      "bv": 0.0
+    },
+    {
+      "id": "bet_cma",
+      "nameJa": "ミルザム",
+      "nameEn": "Mirzam (β CMa)",
+      "con": "CMa",
+      "ra": 6.378333,
+      "dec": -17.955833,
+      "mag": 1.98,
+      "spec": "B1II",
+      "bv": -0.24
+    },
+    {
+      "id": "del_cma",
+      "nameJa": "ウェズン",
+      "nameEn": "Wezen (δ CMa)",
+      "con": "CMa",
+      "ra": 7.139861,
+      "dec": -26.393333,
+      "mag": 1.83,
+      "spec": "F8Ia",
+      "bv": 0.67
+    },
+    {
+      "id": "eps_cma",
+      "nameJa": "アダラ",
+      "nameEn": "Adhara (ε CMa)",
+      "con": "CMa",
+      "ra": 6.977083,
+      "dec": -28.971944,
+      "mag": 1.5,
+      "spec": "B2II",
+      "bv": -0.21
+    },
+    {
+      "id": "eta_cma",
+      "nameJa": "アルドラ",
+      "nameEn": "Aludra (η CMa)",
+      "con": "CMa",
+      "ra": 7.401583,
+      "dec": -29.303056,
+      "mag": 2.45,
+      "spec": "B5Ia",
+      "bv": -0.08
+    },
+    {
+      "id": "alp_car",
+      "nameJa": "カノープス",
+      "nameEn": "Canopus (α Car)",
+      "con": "Car",
+      "ra": 6.399194,
+      "dec": -52.695556,
+      "mag": -0.74,
+      "spec": "A9II",
+      "bv": 0.15
+    },
+    {
+      "id": "alp_ori",
+      "nameJa": "ベテルギウス",
+      "nameEn": "Betelgeuse (α Ori)",
+      "con": "Ori",
+      "ra": 5.919528,
+      "dec": 7.406944,
+      "mag": 0.42,
+      "spec": "M1Ia",
+      "bv": 1.85
+    },
+    {
+      "id": "bet_ori",
+      "nameJa": "リゲル",
+      "nameEn": "Rigel (β Ori)",
+      "con": "Ori",
+      "ra": 5.242306,
+      "dec": -8.201667,
+      "mag": 0.13,
+      "spec": "B8Ia",
+      "bv": -0.03
+    },
+    {
+      "id": "gam_ori",
+      "nameJa": "ベラトリックス",
+      "nameEn": "Bellatrix (γ Ori)",
+      "con": "Ori",
+      "ra": 5.418861,
+      "dec": 6.349722,
+      "mag": 1.64,
+      "spec": "B2III",
+      "bv": -0.22
+    },
+    {
+      "id": "del_ori",
+      "nameJa": "ミンタカ",
+      "nameEn": "Mintaka (δ Ori)",
+      "con": "Ori",
+      "ra": 5.533444,
+      "dec": -0.299167,
+      "mag": 2.23,
+      "spec": "O9.5II",
+      "bv": -0.22
+    },
+    {
+      "id": "eps_ori",
+      "nameJa": "アルニラム",
+      "nameEn": "Alnilam (ε Ori)",
+      "con": "Ori",
+      "ra": 5.603556,
+      "dec": -1.201944,
+      "mag": 1.69,
+      "spec": "B0Ia",
+      "bv": -0.18
+    },
+    {
+      "id": "zet_ori",
+      "nameJa": "アルニタク",
+      "nameEn": "Alnitak (ζ Ori)",
+      "con": "Ori",
+      "ra": 5.679306,
+      "dec": -1.9425,
+      "mag": 1.77,
+      "spec": "O9.5Ib",
+      "bv": -0.21
+    },
+    {
+      "id": "kap_ori",
+      "nameJa": "サイフ",
+      "nameEn": "Saiph (κ Ori)",
+      "con": "Ori",
+      "ra": 5.795944,
+      "dec": -9.669722,
+      "mag": 2.09,
+      "spec": "B0.5Ia",
+      "bv": -0.18
+    },
+    {
+      "id": "alp_tau",
+      "nameJa": "アルデバラン",
+      "nameEn": "Aldebaran (α Tau)",
+      "con": "Tau",
+      "ra": 4.598667,
+      "dec": 16.509167,
+      "mag": 0.86,
+      "spec": "K5III",
+      "bv": 1.54
+    },
+    {
+      "id": "bet_tau",
+      "nameJa": "エルナト",
+      "nameEn": "Elnath (β Tau)",
+      "con": "Tau",
+      "ra": 5.438194,
+      "dec": 28.6075,
+      "mag": 1.65,
+      "spec": "B7III",
+      "bv": -0.13
+    },
+    {
+      "id": "zet_tau",
+      "nameJa": "ティアン・グァン",
+      "nameEn": "Tianguan (ζ Tau)",
+      "con": "Tau",
+      "ra": 5.627417,
+      "dec": 21.1425,
+      "mag": 3.0,
+      "spec": "B4III",
+      "bv": -0.19
+    },
+    {
+      "id": "gam_tau",
+      "nameJa": "ヒアドゥムI",
+      "nameEn": "Hyadum I (γ Tau)",
+      "con": "Tau",
+      "ra": 4.329889,
+      "dec": 15.627778,
+      "mag": 3.65,
+      "spec": "K0III",
+      "bv": 0.99
+    },
+    {
+      "id": "eps_tau",
+      "nameJa": "アイン",
+      "nameEn": "Ain (ε Tau)",
+      "con": "Tau",
+      "ra": 4.476944,
+      "dec": 19.180556,
+      "mag": 3.53,
+      "spec": "G9.5III",
+      "bv": 1.01
+    },
+    {
+      "id": "alp_aur",
+      "nameJa": "カペラ",
+      "nameEn": "Capella (α Aur)",
+      "con": "Aur",
+      "ra": 5.278167,
+      "dec": 45.998056,
+      "mag": 0.08,
+      "spec": "G8III",
+      "bv": 0.8
+    },
+    {
+      "id": "bet_aur",
+      "nameJa": "メンカリナン",
+      "nameEn": "Menkalinan (β Aur)",
+      "con": "Aur",
+      "ra": 5.992139,
+      "dec": 44.9475,
+      "mag": 1.9,
+      "spec": "A2IV",
+      "bv": 0.03
+    },
+    {
+      "id": "the_aur",
+      "nameJa": "マハシム",
+      "nameEn": "Mahasim (θ Aur)",
+      "con": "Aur",
+      "ra": 5.995361,
+      "dec": 37.2125,
+      "mag": 2.62,
+      "spec": "A0p",
+      "bv": -0.08
+    },
+    {
+      "id": "iot_aur",
+      "nameJa": "ハッサレー",
+      "nameEn": "Hassaleh (ι Aur)",
+      "con": "Aur",
+      "ra": 4.949889,
+      "dec": 33.166111,
+      "mag": 2.69,
+      "spec": "K3II",
+      "bv": 1.53
+    },
+    {
+      "id": "alp_gem",
+      "nameJa": "カストル",
+      "nameEn": "Castor (α Gem)",
+      "con": "Gem",
+      "ra": 7.576639,
+      "dec": 31.888333,
+      "mag": 1.58,
+      "spec": "A1V",
+      "bv": 0.03
+    },
+    {
+      "id": "bet_gem",
+      "nameJa": "ポルックス",
+      "nameEn": "Pollux (β Gem)",
+      "con": "Gem",
+      "ra": 7.75525,
+      "dec": 28.026111,
+      "mag": 1.14,
+      "spec": "K0III",
+      "bv": 1.0
+    },
+    {
+      "id": "gam_gem",
+      "nameJa": "アルヘナ",
+      "nameEn": "Alhena (γ Gem)",
+      "con": "Gem",
+      "ra": 6.628528,
+      "dec": 16.399167,
+      "mag": 1.93,
+      "spec": "A0IV",
+      "bv": 0.0
+    },
+    {
+      "id": "del_gem",
+      "nameJa": "ワサト",
+      "nameEn": "Wasat (δ Gem)",
+      "con": "Gem",
+      "ra": 7.335389,
+      "dec": 21.982222,
+      "mag": 3.53,
+      "spec": "F0IV",
+      "bv": 0.34
+    },
+    {
+      "id": "eps_gem",
+      "nameJa": "メブスタ",
+      "nameEn": "Mebsuta (ε Gem)",
+      "con": "Gem",
+      "ra": 6.732194,
+      "dec": 25.131111,
+      "mag": 2.98,
+      "spec": "G8Ib",
+      "bv": 1.4
+    },
+    {
+      "id": "mu_gem",
+      "nameJa": "テジャト",
+      "nameEn": "Tejat (μ Gem)",
+      "con": "Gem",
+      "ra": 6.382667,
+      "dec": 22.513611,
+      "mag": 2.87,
+      "spec": "M3III",
+      "bv": 1.64
+    },
+    {
+      "id": "alp_cmi",
+      "nameJa": "プロキオン",
+      "nameEn": "Procyon (α CMi)",
+      "con": "CMi",
+      "ra": 7.655028,
+      "dec": 5.225,
+      "mag": 0.34,
+      "spec": "F5IV",
+      "bv": 0.42
+    },
+    {
+      "id": "bet_cmi",
+      "nameJa": "ゴメイサ",
+      "nameEn": "Gomeisa (β CMi)",
+      "con": "CMi",
+      "ra": 7.4525,
+      "dec": 8.289444,
+      "mag": 2.89,
+      "spec": "B8Ve",
+      "bv": -0.09
+    },
+    {
+      "id": "alp_umi",
+      "nameJa": "北極星（ポラリス）",
+      "nameEn": "Polaris (α UMi)",
+      "con": "UMi",
+      "ra": 2.530306,
+      "dec": 89.264167,
+      "mag": 1.98,
+      "spec": "F7Ib",
+      "bv": 0.6
+    },
+    {
+      "id": "bet_umi",
+      "nameJa": "コカブ",
+      "nameEn": "Kochab (β UMi)",
+      "con": "UMi",
+      "ra": 14.845083,
+      "dec": 74.155556,
+      "mag": 2.08,
+      "spec": "K4III",
+      "bv": 1.47
+    },
+    {
+      "id": "gam_umi",
+      "nameJa": "フェルカド",
+      "nameEn": "Pherkad (γ UMi)",
+      "con": "UMi",
+      "ra": 15.345472,
+      "dec": 71.833889,
+      "mag": 3.05,
+      "spec": "A3II",
+      "bv": 0.05
+    },
+    {
+      "id": "del_umi",
+      "nameJa": "イルドゥン",
+      "nameEn": "Yildun (δ UMi)",
+      "con": "UMi",
+      "ra": 17.536944,
+      "dec": 86.586389,
+      "mag": 4.35,
+      "spec": "A1Vn",
+      "bv": 0.02
+    },
+    {
+      "id": "eps_umi",
+      "nameJa": "ε UMi",
+      "nameEn": "ε UMi",
+      "con": "UMi",
+      "ra": 16.766167,
+      "dec": 82.037222,
+      "mag": 4.21,
+      "spec": "G5III",
+      "bv": 0.9
+    },
+    {
+      "id": "zet_umi",
+      "nameJa": "アリファ",
+      "nameEn": "Alifa al Farkadain (ζ UMi)",
+      "con": "UMi",
+      "ra": 15.734306,
+      "dec": 77.794444,
+      "mag": 4.29,
+      "spec": "A3Vn",
+      "bv": 0.04
+    },
+    {
+      "id": "eta_umi",
+      "nameJa": "アンワル",
+      "nameEn": "Anwar al Farkadain (η UMi)",
+      "con": "UMi",
+      "ra": 16.29175,
+      "dec": 75.755278,
+      "mag": 4.95,
+      "spec": "F5V",
+      "bv": 0.37
+    },
+    {
+      "id": "alp_uma",
+      "nameJa": "ドゥーベ",
+      "nameEn": "Dubhe (α UMa)",
+      "con": "UMa",
+      "ra": 11.062139,
+      "dec": 61.750833,
+      "mag": 1.79,
+      "spec": "K0III",
+      "bv": 1.07
+    },
+    {
+      "id": "bet_uma",
+      "nameJa": "メラク",
+      "nameEn": "Merak (β UMa)",
+      "con": "UMa",
+      "ra": 11.030694,
+      "dec": 56.3825,
+      "mag": 2.37,
+      "spec": "A1V",
+      "bv": -0.02
+    },
+    {
+      "id": "gam_uma",
+      "nameJa": "フェクダ",
+      "nameEn": "Phecda (γ UMa)",
+      "con": "UMa",
+      "ra": 11.897167,
+      "dec": 53.694722,
+      "mag": 2.44,
+      "spec": "A0Ve",
+      "bv": 0.0
+    },
+    {
+      "id": "del_uma",
+      "nameJa": "メグレズ",
+      "nameEn": "Megrez (δ UMa)",
+      "con": "UMa",
+      "ra": 12.257111,
+      "dec": 57.0325,
+      "mag": 3.31,
+      "spec": "A3V",
+      "bv": 0.08
+    },
+    {
+      "id": "eps_uma",
+      "nameJa": "アリオト",
+      "nameEn": "Alioth (ε UMa)",
+      "con": "UMa",
+      "ra": 12.900472,
+      "dec": 55.959722,
+      "mag": 1.77,
+      "spec": "A0p",
+      "bv": -0.02
+    },
+    {
+      "id": "zet_uma",
+      "nameJa": "ミザール",
+      "nameEn": "Mizar (ζ UMa)",
+      "con": "UMa",
+      "ra": 13.39875,
+      "dec": 54.925278,
+      "mag": 2.27,
+      "spec": "A2V",
+      "bv": 0.02
+    },
+    {
+      "id": "eta_uma",
+      "nameJa": "アルカイド",
+      "nameEn": "Alkaid (η UMa)",
+      "con": "UMa",
+      "ra": 13.792333,
+      "dec": 49.313333,
+      "mag": 1.86,
+      "spec": "B3V",
+      "bv": -0.19
+    },
+    {
+      "id": "alp_cas",
+      "nameJa": "シェダル",
+      "nameEn": "Schedar (α Cas)",
+      "con": "Cas",
+      "ra": 0.675111,
+      "dec": 56.537222,
+      "mag": 2.23,
+      "spec": "K0III",
+      "bv": 1.17
+    },
+    {
+      "id": "bet_cas",
+      "nameJa": "カフ",
+      "nameEn": "Caph (β Cas)",
+      "con": "Cas",
+      "ra": 0.152972,
+      "dec": 59.149722,
+      "mag": 2.27,
+      "spec": "F2III",
+      "bv": 0.34
+    },
+    {
+      "id": "gam_cas",
+      "nameJa": "γ Cas（ツィ）",
+      "nameEn": "Gamma Cas (γ Cas)",
+      "con": "Cas",
+      "ra": 0.945139,
+      "dec": 60.716667,
+      "mag": 2.47,
+      "spec": "B0IVe",
+      "bv": -0.15
+    },
+    {
+      "id": "del_cas",
+      "nameJa": "ルクバー",
+      "nameEn": "Ruchbah (δ Cas)",
+      "con": "Cas",
+      "ra": 1.430278,
+      "dec": 60.235278,
+      "mag": 2.68,
+      "spec": "A5III",
+      "bv": 0.13
+    },
+    {
+      "id": "eps_cas",
+      "nameJa": "セギン",
+      "nameEn": "Segin (ε Cas)",
+      "con": "Cas",
+      "ra": 1.906583,
+      "dec": 63.67,
+      "mag": 3.37,
+      "spec": "B3III",
+      "bv": -0.15
+    },
+    {
+      "id": "alp_cyg",
+      "nameJa": "デネブ",
+      "nameEn": "Deneb (α Cyg)",
+      "con": "Cyg",
+      "ra": 20.690528,
+      "dec": 45.280278,
+      "mag": 1.25,
+      "spec": "A2Ia",
+      "bv": 0.09
+    },
+    {
+      "id": "bet_cyg",
+      "nameJa": "アルビレオ",
+      "nameEn": "Albireo (β Cyg)",
+      "con": "Cyg",
+      "ra": 19.512028,
+      "dec": 27.959722,
+      "mag": 3.08,
+      "spec": "K3II",
+      "bv": 1.13
+    },
+    {
+      "id": "gam_cyg",
+      "nameJa": "サドル",
+      "nameEn": "Sadr (γ Cyg)",
+      "con": "Cyg",
+      "ra": 20.370472,
+      "dec": 40.256667,
+      "mag": 2.2,
+      "spec": "F8Ib",
+      "bv": 0.68
+    },
+    {
+      "id": "del_cyg",
+      "nameJa": "ファワリス",
+      "nameEn": "Fawaris (δ Cyg)",
+      "con": "Cyg",
+      "ra": 19.749583,
+      "dec": 45.130833,
+      "mag": 2.87,
+      "spec": "B9.5IV",
+      "bv": -0.03
+    },
+    {
+      "id": "eps_cyg",
+      "nameJa": "ギエナー",
+      "nameEn": "Gienah (ε Cyg)",
+      "con": "Cyg",
+      "ra": 20.770194,
+      "dec": 33.970278,
+      "mag": 2.46,
+      "spec": "K0III",
+      "bv": 1.03
+    },
+    {
+      "id": "alp_lyr",
+      "nameJa": "ベガ",
+      "nameEn": "Vega (α Lyr)",
+      "con": "Lyr",
+      "ra": 18.615639,
+      "dec": 38.783611,
+      "mag": 0.03,
+      "spec": "A0Va",
+      "bv": 0.0
+    },
+    {
+      "id": "bet_lyr",
+      "nameJa": "シェリアク",
+      "nameEn": "Sheliak (β Lyr)",
+      "con": "Lyr",
+      "ra": 18.834667,
+      "dec": 33.362778,
+      "mag": 3.52,
+      "spec": "B7Ve",
+      "bv": 0.0
+    },
+    {
+      "id": "gam_lyr",
+      "nameJa": "スラファト",
+      "nameEn": "Sulafat (γ Lyr)",
+      "con": "Lyr",
+      "ra": 18.982389,
+      "dec": 32.689444,
+      "mag": 3.24,
+      "spec": "B9III",
+      "bv": -0.05
+    },
+    {
+      "id": "del_lyr",
+      "nameJa": "δ Lyr",
+      "nameEn": "δ Lyr",
+      "con": "Lyr",
+      "ra": 18.908417,
+      "dec": 36.898611,
+      "mag": 4.22,
+      "spec": "M4II",
+      "bv": 1.67
+    },
+    {
+      "id": "zet_lyr",
+      "nameJa": "ζ Lyr",
+      "nameEn": "ζ Lyr",
+      "con": "Lyr",
+      "ra": 18.746194,
+      "dec": 37.605,
+      "mag": 4.36,
+      "spec": "Am",
+      "bv": 0.19
+    },
+    {
+      "id": "alp_aql",
+      "nameJa": "アルタイル",
+      "nameEn": "Altair (α Aql)",
+      "con": "Aql",
+      "ra": 19.846389,
+      "dec": 8.868333,
+      "mag": 0.76,
+      "spec": "A7V",
+      "bv": 0.22
+    },
+    {
+      "id": "bet_aql",
+      "nameJa": "アルシャイン",
+      "nameEn": "Alshain (β Aql)",
+      "con": "Aql",
+      "ra": 19.921889,
+      "dec": 6.406667,
+      "mag": 3.71,
+      "spec": "G8IV",
+      "bv": 0.86
+    },
+    {
+      "id": "gam_aql",
+      "nameJa": "タラゼド",
+      "nameEn": "Tarazed (γ Aql)",
+      "con": "Aql",
+      "ra": 19.771,
+      "dec": 10.613333,
+      "mag": 2.72,
+      "spec": "K3II",
+      "bv": 1.52
+    },
+    {
+      "id": "del_aql",
+      "nameJa": "δ Aql",
+      "nameEn": "δ Aql",
+      "con": "Aql",
+      "ra": 19.424972,
+      "dec": 3.114722,
+      "mag": 3.36,
+      "spec": "F0IV",
+      "bv": 0.32
+    },
+    {
+      "id": "zet_aql",
+      "nameJa": "オカブ",
+      "nameEn": "Okab (ζ Aql)",
+      "con": "Aql",
+      "ra": 19.090167,
+      "dec": 13.863611,
+      "mag": 2.99,
+      "spec": "A0Vn",
+      "bv": 0.01
+    },
+    {
+      "id": "alp_sco",
+      "nameJa": "アンタレス",
+      "nameEn": "Antares (α Sco)",
+      "con": "Sco",
+      "ra": 16.490139,
+      "dec": -26.431944,
+      "mag": 0.96,
+      "spec": "M1.5Ib",
+      "bv": 1.83
+    },
+    {
+      "id": "bet_sco",
+      "nameJa": "アクラブ",
+      "nameEn": "Acrab (β Sco)",
+      "con": "Sco",
+      "ra": 16.090611,
+      "dec": -19.805556,
+      "mag": 2.62,
+      "spec": "B1V",
+      "bv": -0.07
+    },
+    {
+      "id": "del_sco",
+      "nameJa": "ジュバ",
+      "nameEn": "Dschubba (δ Sco)",
+      "con": "Sco",
+      "ra": 16.005556,
+      "dec": -22.621667,
+      "mag": 2.32,
+      "spec": "B0.3IV",
+      "bv": -0.12
+    },
+    {
+      "id": "eps_sco",
+      "nameJa": "ラルアワド",
+      "nameEn": "Larawag (ε Sco)",
+      "con": "Sco",
+      "ra": 16.836056,
+      "dec": -34.293333,
+      "mag": 2.29,
+      "spec": "K2III",
+      "bv": 1.15
+    },
+    {
+      "id": "zet_sco",
+      "nameJa": "ζ Sco",
+      "nameEn": "ζ² Sco",
+      "con": "Sco",
+      "ra": 16.909722,
+      "dec": -42.361389,
+      "mag": 3.62,
+      "spec": "K4III",
+      "bv": 1.36
+    },
+    {
+      "id": "the_sco",
+      "nameJa": "サルガス",
+      "nameEn": "Sargas (θ Sco)",
+      "con": "Sco",
+      "ra": 17.621972,
+      "dec": -42.997778,
+      "mag": 1.87,
+      "spec": "F1II",
+      "bv": 0.4
+    },
+    {
+      "id": "kap_sco",
+      "nameJa": "ギルタブ",
+      "nameEn": "Girtab (κ Sco)",
+      "con": "Sco",
+      "ra": 17.708139,
+      "dec": -39.03,
+      "mag": 2.41,
+      "spec": "B1.5III",
+      "bv": -0.22
+    },
+    {
+      "id": "lam_sco",
+      "nameJa": "シャウラ",
+      "nameEn": "Shaula (λ Sco)",
+      "con": "Sco",
+      "ra": 17.560139,
+      "dec": -37.103889,
+      "mag": 1.63,
+      "spec": "B2IV",
+      "bv": -0.22
+    },
+    {
+      "id": "sig_sco",
+      "nameJa": "アル・ニヤト",
+      "nameEn": "Alniyat (σ Sco)",
+      "con": "Sco",
+      "ra": 16.353139,
+      "dec": -25.592778,
+      "mag": 2.89,
+      "spec": "B1III",
+      "bv": 0.13
+    },
+    {
+      "id": "tau_sco",
+      "nameJa": "パイク",
+      "nameEn": "Paikauhale (τ Sco)",
+      "con": "Sco",
+      "ra": 16.598056,
+      "dec": -28.216111,
+      "mag": 2.82,
+      "spec": "B0V",
+      "bv": -0.25
+    },
+    {
+      "id": "ups_sco",
+      "nameJa": "レサト",
+      "nameEn": "Lesath (υ Sco)",
+      "con": "Sco",
+      "ra": 17.512722,
+      "dec": -37.295833,
+      "mag": 2.69,
+      "spec": "B2IV",
+      "bv": -0.22
+    },
+    {
+      "id": "pi_sco",
+      "nameJa": "π Sco",
+      "nameEn": "π Sco",
+      "con": "Sco",
+      "ra": 15.980861,
+      "dec": -26.114167,
+      "mag": 2.89,
+      "spec": "B1V",
+      "bv": -0.19
+    },
+    {
+      "id": "eps_sgr",
+      "nameJa": "カウス・アウストラリス",
+      "nameEn": "Kaus Australis (ε Sgr)",
+      "con": "Sgr",
+      "ra": 18.402861,
+      "dec": -34.384722,
+      "mag": 1.85,
+      "spec": "B9.5III",
+      "bv": -0.03
+    },
+    {
+      "id": "sig_sgr",
+      "nameJa": "ヌンキ",
+      "nameEn": "Nunki (σ Sgr)",
+      "con": "Sgr",
+      "ra": 18.921083,
+      "dec": -26.296667,
+      "mag": 2.02,
+      "spec": "B2.5V",
+      "bv": -0.22
+    },
+    {
+      "id": "zet_sgr",
+      "nameJa": "アスケラ",
+      "nameEn": "Ascella (ζ Sgr)",
+      "con": "Sgr",
+      "ra": 19.043528,
+      "dec": -29.88,
+      "mag": 2.59,
+      "spec": "A2III",
+      "bv": 0.08
+    },
+    {
+      "id": "del_sgr",
+      "nameJa": "カウス・メディア",
+      "nameEn": "Kaus Media (δ Sgr)",
+      "con": "Sgr",
+      "ra": 18.349917,
+      "dec": -29.828056,
+      "mag": 2.7,
+      "spec": "K3III",
+      "bv": 1.38
+    },
+    {
+      "id": "lam_sgr",
+      "nameJa": "カウス・ボレアリス",
+      "nameEn": "Kaus Borealis (λ Sgr)",
+      "con": "Sgr",
+      "ra": 18.466167,
+      "dec": -25.421667,
+      "mag": 2.81,
+      "spec": "K1III",
+      "bv": 1.04
+    },
+    {
+      "id": "phi_sgr",
+      "nameJa": "φ Sgr",
+      "nameEn": "φ Sgr",
+      "con": "Sgr",
+      "ra": 18.760944,
+      "dec": -26.990833,
+      "mag": 3.17,
+      "spec": "B8III",
+      "bv": -0.11
+    },
+    {
+      "id": "tau_sgr",
+      "nameJa": "τ Sgr",
+      "nameEn": "τ Sgr",
+      "con": "Sgr",
+      "ra": 19.115667,
+      "dec": -27.670278,
+      "mag": 3.32,
+      "spec": "K1III",
+      "bv": 1.19
+    },
+    {
+      "id": "gam_sgr",
+      "nameJa": "アルナスル",
+      "nameEn": "Alnasl (γ Sgr)",
+      "con": "Sgr",
+      "ra": 18.096806,
+      "dec": -30.424167,
+      "mag": 2.99,
+      "spec": "K0III",
+      "bv": 1.0
+    },
+    {
+      "id": "alp_leo",
+      "nameJa": "レグルス",
+      "nameEn": "Regulus (α Leo)",
+      "con": "Leo",
+      "ra": 10.139528,
+      "dec": 11.967222,
+      "mag": 1.35,
+      "spec": "B7V",
+      "bv": -0.11
+    },
+    {
+      "id": "bet_leo",
+      "nameJa": "デネボラ",
+      "nameEn": "Denebola (β Leo)",
+      "con": "Leo",
+      "ra": 11.817667,
+      "dec": 14.571944,
+      "mag": 2.14,
+      "spec": "A3V",
+      "bv": 0.09
+    },
+    {
+      "id": "gam_leo",
+      "nameJa": "アルギエバ",
+      "nameEn": "Algieba (γ Leo)",
+      "con": "Leo",
+      "ra": 10.332861,
+      "dec": 19.841389,
+      "mag": 2.28,
+      "spec": "K1III",
+      "bv": 1.15
+    },
+    {
+      "id": "del_leo",
+      "nameJa": "ゾスマ",
+      "nameEn": "Zosma (δ Leo)",
+      "con": "Leo",
+      "ra": 11.235139,
+      "dec": 20.523611,
+      "mag": 2.56,
+      "spec": "A4V",
+      "bv": 0.12
+    },
+    {
+      "id": "eps_leo",
+      "nameJa": "ラス・エラセド",
+      "nameEn": "Ras Elased (ε Leo)",
+      "con": "Leo",
+      "ra": 9.764194,
+      "dec": 23.774167,
+      "mag": 2.98,
+      "spec": "G1II",
+      "bv": 0.8
+    },
+    {
+      "id": "zet_leo",
+      "nameJa": "アダフェラ",
+      "nameEn": "Adhafera (ζ Leo)",
+      "con": "Leo",
+      "ra": 10.278167,
+      "dec": 23.417222,
+      "mag": 3.44,
+      "spec": "F0III",
+      "bv": 0.31
+    },
+    {
+      "id": "eta_leo",
+      "nameJa": "η Leo",
+      "nameEn": "η Leo",
+      "con": "Leo",
+      "ra": 10.122194,
+      "dec": 16.762778,
+      "mag": 3.52,
+      "spec": "A0Ib",
+      "bv": -0.03
+    },
+    {
+      "id": "the_leo",
+      "nameJa": "シェルタン",
+      "nameEn": "Chertan (θ Leo)",
+      "con": "Leo",
+      "ra": 11.237333,
+      "dec": 15.429444,
+      "mag": 3.34,
+      "spec": "A2V",
+      "bv": -0.01
+    },
+    {
+      "id": "alp_boo",
+      "nameJa": "アークトゥルス",
+      "nameEn": "Arcturus (α Boo)",
+      "con": "Boo",
+      "ra": 14.261028,
+      "dec": 19.182222,
+      "mag": -0.05,
+      "spec": "K1.5III",
+      "bv": 1.23
+    },
+    {
+      "id": "eps_boo",
+      "nameJa": "イザール",
+      "nameEn": "Izar (ε Boo)",
+      "con": "Boo",
+      "ra": 14.749778,
+      "dec": 27.074167,
+      "mag": 2.37,
+      "spec": "K0II",
+      "bv": 0.97
+    },
+    {
+      "id": "eta_boo",
+      "nameJa": "ムフリド",
+      "nameEn": "Muphrid (η Boo)",
+      "con": "Boo",
+      "ra": 13.911417,
+      "dec": 18.397778,
+      "mag": 2.68,
+      "spec": "G0IV",
+      "bv": 0.58
+    },
+    {
+      "id": "gam_boo",
+      "nameJa": "セギヌス",
+      "nameEn": "Seginus (γ Boo)",
+      "con": "Boo",
+      "ra": 14.534639,
+      "dec": 38.308333,
+      "mag": 3.03,
+      "spec": "A7III",
+      "bv": 0.19
+    },
+    {
+      "id": "bet_boo",
+      "nameJa": "ネッカー",
+      "nameEn": "Nekkar (β Boo)",
+      "con": "Boo",
+      "ra": 15.032444,
+      "dec": 40.390556,
+      "mag": 3.5,
+      "spec": "G8III",
+      "bv": 0.97
+    },
+    {
+      "id": "del_boo",
+      "nameJa": "δ Boo",
+      "nameEn": "δ Boo",
+      "con": "Boo",
+      "ra": 15.258389,
+      "dec": 33.314722,
+      "mag": 3.47,
+      "spec": "G8III",
+      "bv": 0.95
+    },
+    {
+      "id": "alp_vir",
+      "nameJa": "スピカ",
+      "nameEn": "Spica (α Vir)",
+      "con": "Vir",
+      "ra": 13.419889,
+      "dec": -11.161389,
+      "mag": 0.97,
+      "spec": "B1III",
+      "bv": -0.23
+    },
+    {
+      "id": "gam_vir",
+      "nameJa": "ポリマ",
+      "nameEn": "Porrima (γ Vir)",
+      "con": "Vir",
+      "ra": 12.694333,
+      "dec": -1.449444,
+      "mag": 2.74,
+      "spec": "F0V",
+      "bv": 0.36
+    },
+    {
+      "id": "eps_vir",
+      "nameJa": "ヴィンデミアトリックス",
+      "nameEn": "Vindemiatrix (ε Vir)",
+      "con": "Vir",
+      "ra": 13.036278,
+      "dec": 10.959167,
+      "mag": 2.83,
+      "spec": "G8III",
+      "bv": 0.94
+    },
+    {
+      "id": "zet_vir",
+      "nameJa": "ヘゼ",
+      "nameEn": "Heze (ζ Vir)",
+      "con": "Vir",
+      "ra": 13.578222,
+      "dec": -0.595833,
+      "mag": 3.37,
+      "spec": "A3V",
+      "bv": 0.11
+    },
+    {
+      "id": "alp_psa",
+      "nameJa": "フォーマルハウト",
+      "nameEn": "Fomalhaut (α PsA)",
+      "con": "PsA",
+      "ra": 22.960861,
+      "dec": -29.622222,
+      "mag": 1.16,
+      "spec": "A3V",
+      "bv": 0.09
+    },
+    {
+      "id": "alp_peg",
+      "nameJa": "マルカブ",
+      "nameEn": "Markab (α Peg)",
+      "con": "Peg",
+      "ra": 23.079361,
+      "dec": 15.205278,
+      "mag": 2.49,
+      "spec": "B9III",
+      "bv": -0.04
+    },
+    {
+      "id": "bet_peg",
+      "nameJa": "シェアト",
+      "nameEn": "Scheat (β Peg)",
+      "con": "Peg",
+      "ra": 23.062917,
+      "dec": 28.082778,
+      "mag": 2.42,
+      "spec": "M2.5II",
+      "bv": 1.67
+    },
+    {
+      "id": "gam_peg",
+      "nameJa": "アルゲニブ",
+      "nameEn": "Algenib (γ Peg)",
+      "con": "Peg",
+      "ra": 0.220611,
+      "dec": 15.183611,
+      "mag": 2.83,
+      "spec": "B2IV",
+      "bv": -0.23
+    },
+    {
+      "id": "eps_peg",
+      "nameJa": "エニフ",
+      "nameEn": "Enif (ε Peg)",
+      "con": "Peg",
+      "ra": 21.736444,
+      "dec": 9.875,
+      "mag": 2.39,
+      "spec": "K2Ib",
+      "bv": 1.53
+    },
+    {
+      "id": "alp_and",
+      "nameJa": "アルフェラッツ",
+      "nameEn": "Alpheratz (α And)",
+      "con": "And",
+      "ra": 0.139806,
+      "dec": 29.090556,
+      "mag": 2.06,
+      "spec": "B8IV",
+      "bv": -0.11
+    },
+    {
+      "id": "bet_and",
+      "nameJa": "ミラク",
+      "nameEn": "Mirach (β And)",
+      "con": "And",
+      "ra": 1.162194,
+      "dec": 35.620556,
+      "mag": 2.06,
+      "spec": "M0III",
+      "bv": 1.58
+    },
+    {
+      "id": "gam_and",
+      "nameJa": "アルマク",
+      "nameEn": "Almach (γ And)",
+      "con": "And",
+      "ra": 2.065,
+      "dec": 42.329722,
+      "mag": 2.1,
+      "spec": "K3II",
+      "bv": 1.37
+    },
+    {
+      "id": "del_and",
+      "nameJa": "δ And",
+      "nameEn": "δ And",
+      "con": "And",
+      "ra": 0.655472,
+      "dec": 30.860833,
+      "mag": 3.27,
+      "spec": "K3III",
+      "bv": 1.28
+    },
+    {
+      "id": "alp_per",
+      "nameJa": "ミルファク",
+      "nameEn": "Mirfak (α Per)",
+      "con": "Per",
+      "ra": 3.405389,
+      "dec": 49.861111,
+      "mag": 1.79,
+      "spec": "F5Ib",
+      "bv": 0.48
+    },
+    {
+      "id": "bet_per",
+      "nameJa": "アルゴル",
+      "nameEn": "Algol (β Per)",
+      "con": "Per",
+      "ra": 3.136139,
+      "dec": 40.955556,
+      "mag": 2.12,
+      "spec": "B8V",
+      "bv": -0.05
+    },
+    {
+      "id": "gam_per",
+      "nameJa": "γ Per",
+      "nameEn": "γ Per",
+      "con": "Per",
+      "ra": 3.079944,
+      "dec": 53.506389,
+      "mag": 2.93,
+      "spec": "G8III",
+      "bv": 0.7
+    },
+    {
+      "id": "del_per",
+      "nameJa": "δ Per",
+      "nameEn": "δ Per",
+      "con": "Per",
+      "ra": 3.715417,
+      "dec": 47.7875,
+      "mag": 3.01,
+      "spec": "B5III",
+      "bv": -0.13
+    },
+    {
+      "id": "eps_per",
+      "nameJa": "ε Per",
+      "nameEn": "ε Per",
+      "con": "Per",
+      "ra": 3.964222,
+      "dec": 40.010278,
+      "mag": 2.89,
+      "spec": "B0.5V",
+      "bv": -0.18
+    },
+    {
+      "id": "zet_per",
+      "nameJa": "ζ Per",
+      "nameEn": "ζ Per",
+      "con": "Per",
+      "ra": 3.902194,
+      "dec": 31.883611,
+      "mag": 2.85,
+      "spec": "B1Ib",
+      "bv": 0.12
+    },
+    {
+      "id": "alp_crb",
+      "nameJa": "アルフェッカ",
+      "nameEn": "Alphecca (α CrB)",
+      "con": "CrB",
+      "ra": 15.578139,
+      "dec": 26.714722,
+      "mag": 2.23,
+      "spec": "A0V",
+      "bv": -0.02
+    },
+    {
+      "id": "alp_eri",
+      "nameJa": "アケルナル",
+      "nameEn": "Achernar (α Eri)",
+      "con": "Eri",
+      "ra": 1.628556,
+      "dec": -57.236667,
+      "mag": 0.46,
+      "spec": "B6V",
+      "bv": -0.16
+    },
+    {
+      "id": "bet_eri",
+      "nameJa": "クルサ",
+      "nameEn": "Cursa (β Eri)",
+      "con": "Eri",
+      "ra": 5.130833,
+      "dec": -5.086389,
+      "mag": 2.79,
+      "spec": "A3III",
+      "bv": 0.13
+    },
+    {
+      "id": "alp_cen",
+      "nameJa": "ケンタウルス座α星（リギル・ケンタウルス）",
+      "nameEn": "Alpha Centauri (α Cen)",
+      "con": "Cen",
+      "ra": 14.660139,
+      "dec": -60.833889,
+      "mag": -0.01,
+      "spec": "G2V",
+      "bv": 0.71
+    },
+    {
+      "id": "bet_cen",
+      "nameJa": "ハダル",
+      "nameEn": "Hadar (β Cen)",
+      "con": "Cen",
+      "ra": 14.063722,
+      "dec": -60.373056,
+      "mag": 0.61,
+      "spec": "B1III",
+      "bv": -0.23
+    },
+    {
+      "id": "alp_cru",
+      "nameJa": "アクルックス",
+      "nameEn": "Acrux (α Cru)",
+      "con": "Cru",
+      "ra": 12.443306,
+      "dec": -63.099167,
+      "mag": 0.76,
+      "spec": "B0.5IV",
+      "bv": -0.24
+    },
+    {
+      "id": "bet_cru",
+      "nameJa": "ミモザ",
+      "nameEn": "Mimosa (β Cru)",
+      "con": "Cru",
+      "ra": 12.795361,
+      "dec": -59.688611,
+      "mag": 1.25,
+      "spec": "B0.5III",
+      "bv": -0.23
+    },
+    {
+      "id": "gam_cru",
+      "nameJa": "ガクルックス",
+      "nameEn": "Gacrux (γ Cru)",
+      "con": "Cru",
+      "ra": 12.519417,
+      "dec": -57.113333,
+      "mag": 1.63,
+      "spec": "M3.5III",
+      "bv": 1.59
+    },
+    {
+      "id": "del_cru",
+      "nameJa": "イマイ",
+      "nameEn": "Imai (δ Cru)",
+      "con": "Cru",
+      "ra": 12.252417,
+      "dec": -58.748889,
+      "mag": 2.79,
+      "spec": "B2IV",
+      "bv": -0.23
+    },
+    {
+      "id": "alp_ari",
+      "nameJa": "ハマル",
+      "nameEn": "Hamal (α Ari)",
+      "con": "Ari",
+      "ra": 2.119556,
+      "dec": 23.4625,
+      "mag": 2.0,
+      "spec": "K2III",
+      "bv": 1.15
+    },
+    {
+      "id": "bet_ari",
+      "nameJa": "シェラタン",
+      "nameEn": "Sheratan (β Ari)",
+      "con": "Ari",
+      "ra": 1.910667,
+      "dec": 20.808056,
+      "mag": 2.64,
+      "spec": "A5V",
+      "bv": 0.13
+    },
+    {
+      "id": "alp_oph",
+      "nameJa": "ラスアルハゲ",
+      "nameEn": "Rasalhague (α Oph)",
+      "con": "Oph",
+      "ra": 17.58225,
+      "dec": 12.56,
+      "mag": 2.08,
+      "spec": "A5III",
+      "bv": 0.15
+    },
+    {
+      "id": "eta_oph",
+      "nameJa": "サビク",
+      "nameEn": "Sabik (η Oph)",
+      "con": "Oph",
+      "ra": 17.172972,
+      "dec": -15.725,
+      "mag": 2.43,
+      "spec": "A2V",
+      "bv": 0.06
+    },
+    {
+      "id": "bet_cet",
+      "nameJa": "デネブ・カイトス（ディフダ）",
+      "nameEn": "Diphda (β Cet)",
+      "con": "Cet",
+      "ra": 0.7265,
+      "dec": -17.986667,
+      "mag": 2.04,
+      "spec": "K0III",
+      "bv": 1.02
+    },
+    {
+      "id": "alp_cet",
+      "nameJa": "メンカル",
+      "nameEn": "Menkar (α Cet)",
+      "con": "Cet",
+      "ra": 3.038,
+      "dec": 4.089722,
+      "mag": 2.53,
+      "spec": "M1.5III",
+      "bv": 1.64
+    },
+    {
+      "id": "alp_hya",
+      "nameJa": "アルファルド",
+      "nameEn": "Alphard (α Hya)",
+      "con": "Hya",
+      "ra": 9.459778,
+      "dec": -8.658611,
+      "mag": 1.98,
+      "spec": "K3II",
+      "bv": 1.44
+    },
+    {
+      "id": "gam_dra",
+      "nameJa": "エルタニン",
+      "nameEn": "Eltanin (γ Dra)",
+      "con": "Dra",
+      "ra": 17.943444,
+      "dec": 51.488889,
+      "mag": 2.23,
+      "spec": "K5III",
+      "bv": 1.52
+    },
+    {
+      "id": "bet_dra",
+      "nameJa": "ラスタバン",
+      "nameEn": "Rastaban (β Dra)",
+      "con": "Dra",
+      "ra": 17.507194,
+      "dec": 52.301389,
+      "mag": 2.79,
+      "spec": "G2Ib",
+      "bv": 0.98
+    },
+    {
+      "id": "alp_cep",
+      "nameJa": "アルデラミン",
+      "nameEn": "Alderamin (α Cep)",
+      "con": "Cep",
+      "ra": 21.309667,
+      "dec": 62.585556,
+      "mag": 2.44,
+      "spec": "A7IV",
+      "bv": 0.22
+    },
+    {
+      "id": "alp_cvn",
+      "nameJa": "コル・カロリ",
+      "nameEn": "Cor Caroli (α CVn)",
+      "con": "CVn",
+      "ra": 12.933806,
+      "dec": 38.318333,
+      "mag": 2.89,
+      "spec": "A0p",
+      "bv": -0.12
+    }
+  ],
+  "constellations": [
+    {
+      "id": "ori",
+      "nameJa": "オリオン座",
+      "nameEn": "Orion",
+      "iau": "Ori",
+      "ra": 5.583333,
+      "dec": 2.0,
+      "lines": [
+        [
+          "alp_ori",
+          "gam_ori"
+        ],
+        [
+          "alp_ori",
+          "zet_ori"
+        ],
+        [
+          "gam_ori",
+          "del_ori"
+        ],
+        [
+          "del_ori",
+          "eps_ori"
+        ],
+        [
+          "eps_ori",
+          "zet_ori"
+        ],
+        [
+          "del_ori",
+          "bet_ori"
+        ],
+        [
+          "zet_ori",
+          "kap_ori"
+        ],
+        [
+          "bet_ori",
+          "kap_ori"
+        ]
+      ]
+    },
+    {
+      "id": "uma",
+      "nameJa": "おおぐま座（北斗七星）",
+      "nameEn": "Ursa Major",
+      "iau": "UMa",
+      "ra": 11.916667,
+      "dec": 56.0,
+      "lines": [
+        [
+          "alp_uma",
+          "bet_uma"
+        ],
+        [
+          "bet_uma",
+          "gam_uma"
+        ],
+        [
+          "gam_uma",
+          "del_uma"
+        ],
+        [
+          "del_uma",
+          "alp_uma"
+        ],
+        [
+          "del_uma",
+          "eps_uma"
+        ],
+        [
+          "eps_uma",
+          "zet_uma"
+        ],
+        [
+          "zet_uma",
+          "eta_uma"
+        ]
+      ]
+    },
+    {
+      "id": "umi",
+      "nameJa": "こぐま座",
+      "nameEn": "Ursa Minor",
+      "iau": "UMi",
+      "ra": 15.5,
+      "dec": 78.0,
+      "lines": [
+        [
+          "alp_umi",
+          "del_umi"
+        ],
+        [
+          "del_umi",
+          "eps_umi"
+        ],
+        [
+          "eps_umi",
+          "zet_umi"
+        ],
+        [
+          "zet_umi",
+          "bet_umi"
+        ],
+        [
+          "bet_umi",
+          "gam_umi"
+        ],
+        [
+          "gam_umi",
+          "eta_umi"
+        ],
+        [
+          "eta_umi",
+          "zet_umi"
+        ]
+      ]
+    },
+    {
+      "id": "cas",
+      "nameJa": "カシオペヤ座",
+      "nameEn": "Cassiopeia",
+      "iau": "Cas",
+      "ra": 1.0,
+      "dec": 60.0,
+      "lines": [
+        [
+          "bet_cas",
+          "alp_cas"
+        ],
+        [
+          "alp_cas",
+          "gam_cas"
+        ],
+        [
+          "gam_cas",
+          "del_cas"
+        ],
+        [
+          "del_cas",
+          "eps_cas"
+        ]
+      ]
+    },
+    {
+      "id": "cyg",
+      "nameJa": "はくちょう座",
+      "nameEn": "Cygnus",
+      "iau": "Cyg",
+      "ra": 20.416667,
+      "dec": 40.0,
+      "lines": [
+        [
+          "alp_cyg",
+          "gam_cyg"
+        ],
+        [
+          "gam_cyg",
+          "bet_cyg"
+        ],
+        [
+          "del_cyg",
+          "gam_cyg"
+        ],
+        [
+          "gam_cyg",
+          "eps_cyg"
+        ]
+      ]
+    },
+    {
+      "id": "lyr",
+      "nameJa": "こと座",
+      "nameEn": "Lyra",
+      "iau": "Lyr",
+      "ra": 18.833333,
+      "dec": 36.0,
+      "lines": [
+        [
+          "alp_lyr",
+          "zet_lyr"
+        ],
+        [
+          "zet_lyr",
+          "del_lyr"
+        ],
+        [
+          "del_lyr",
+          "gam_lyr"
+        ],
+        [
+          "gam_lyr",
+          "bet_lyr"
+        ],
+        [
+          "bet_lyr",
+          "zet_lyr"
+        ]
+      ]
+    },
+    {
+      "id": "aql",
+      "nameJa": "わし座",
+      "nameEn": "Aquila",
+      "iau": "Aql",
+      "ra": 19.75,
+      "dec": 8.5,
+      "lines": [
+        [
+          "gam_aql",
+          "alp_aql"
+        ],
+        [
+          "alp_aql",
+          "bet_aql"
+        ],
+        [
+          "alp_aql",
+          "del_aql"
+        ],
+        [
+          "del_aql",
+          "zet_aql"
+        ]
+      ]
+    },
+    {
+      "id": "sco",
+      "nameJa": "さそり座",
+      "nameEn": "Scorpius",
+      "iau": "Sco",
+      "ra": 16.883333,
+      "dec": -30.0,
+      "lines": [
+        [
+          "bet_sco",
+          "del_sco"
+        ],
+        [
+          "del_sco",
+          "pi_sco"
+        ],
+        [
+          "del_sco",
+          "sig_sco"
+        ],
+        [
+          "sig_sco",
+          "alp_sco"
+        ],
+        [
+          "alp_sco",
+          "tau_sco"
+        ],
+        [
+          "tau_sco",
+          "eps_sco"
+        ],
+        [
+          "eps_sco",
+          "zet_sco"
+        ],
+        [
+          "zet_sco",
+          "the_sco"
+        ],
+        [
+          "the_sco",
+          "kap_sco"
+        ],
+        [
+          "kap_sco",
+          "lam_sco"
+        ],
+        [
+          "lam_sco",
+          "ups_sco"
+        ]
+      ]
+    },
+    {
+      "id": "sgr",
+      "nameJa": "いて座（南斗六星）",
+      "nameEn": "Sagittarius",
+      "iau": "Sgr",
+      "ra": 18.666667,
+      "dec": -29.0,
+      "lines": [
+        [
+          "gam_sgr",
+          "del_sgr"
+        ],
+        [
+          "del_sgr",
+          "eps_sgr"
+        ],
+        [
+          "eps_sgr",
+          "zet_sgr"
+        ],
+        [
+          "zet_sgr",
+          "tau_sgr"
+        ],
+        [
+          "tau_sgr",
+          "sig_sgr"
+        ],
+        [
+          "sig_sgr",
+          "phi_sgr"
+        ],
+        [
+          "phi_sgr",
+          "lam_sgr"
+        ],
+        [
+          "lam_sgr",
+          "del_sgr"
+        ],
+        [
+          "phi_sgr",
+          "del_sgr"
+        ]
+      ]
+    },
+    {
+      "id": "leo",
+      "nameJa": "しし座",
+      "nameEn": "Leo",
+      "iau": "Leo",
+      "ra": 10.666667,
+      "dec": 17.0,
+      "lines": [
+        [
+          "eps_leo",
+          "zet_leo"
+        ],
+        [
+          "zet_leo",
+          "gam_leo"
+        ],
+        [
+          "gam_leo",
+          "eta_leo"
+        ],
+        [
+          "eta_leo",
+          "alp_leo"
+        ],
+        [
+          "gam_leo",
+          "del_leo"
+        ],
+        [
+          "del_leo",
+          "bet_leo"
+        ],
+        [
+          "bet_leo",
+          "the_leo"
+        ],
+        [
+          "the_leo",
+          "del_leo"
+        ],
+        [
+          "the_leo",
+          "alp_leo"
+        ]
+      ]
+    },
+    {
+      "id": "tau",
+      "nameJa": "おうし座",
+      "nameEn": "Taurus",
+      "iau": "Tau",
+      "ra": 4.666667,
+      "dec": 19.0,
+      "lines": [
+        [
+          "bet_tau",
+          "eps_tau"
+        ],
+        [
+          "eps_tau",
+          "gam_tau"
+        ],
+        [
+          "gam_tau",
+          "alp_tau"
+        ],
+        [
+          "alp_tau",
+          "zet_tau"
+        ]
+      ]
+    },
+    {
+      "id": "aur",
+      "nameJa": "ぎょしゃ座",
+      "nameEn": "Auriga",
+      "iau": "Aur",
+      "ra": 5.583333,
+      "dec": 40.0,
+      "lines": [
+        [
+          "alp_aur",
+          "bet_aur"
+        ],
+        [
+          "bet_aur",
+          "the_aur"
+        ],
+        [
+          "the_aur",
+          "bet_tau"
+        ],
+        [
+          "bet_tau",
+          "iot_aur"
+        ],
+        [
+          "iot_aur",
+          "alp_aur"
+        ]
+      ]
+    },
+    {
+      "id": "gem",
+      "nameJa": "ふたご座",
+      "nameEn": "Gemini",
+      "iau": "Gem",
+      "ra": 7.083333,
+      "dec": 24.0,
+      "lines": [
+        [
+          "alp_gem",
+          "bet_gem"
+        ],
+        [
+          "bet_gem",
+          "del_gem"
+        ],
+        [
+          "del_gem",
+          "gam_gem"
+        ],
+        [
+          "alp_gem",
+          "eps_gem"
+        ],
+        [
+          "eps_gem",
+          "mu_gem"
+        ]
+      ]
+    },
+    {
+      "id": "cma",
+      "nameJa": "おおいぬ座",
+      "nameEn": "Canis Major",
+      "iau": "CMa",
+      "ra": 6.833333,
+      "dec": -23.0,
+      "lines": [
+        [
+          "bet_cma",
+          "alp_cma"
+        ],
+        [
+          "alp_cma",
+          "del_cma"
+        ],
+        [
+          "del_cma",
+          "eps_cma"
+        ],
+        [
+          "del_cma",
+          "eta_cma"
+        ]
+      ]
+    },
+    {
+      "id": "cmi",
+      "nameJa": "こいぬ座",
+      "nameEn": "Canis Minor",
+      "iau": "CMi",
+      "ra": 7.55,
+      "dec": 6.75,
+      "lines": [
+        [
+          "alp_cmi",
+          "bet_cmi"
+        ]
+      ]
+    },
+    {
+      "id": "boo",
+      "nameJa": "うしかい座",
+      "nameEn": "Bootes",
+      "iau": "Boo",
+      "ra": 14.583333,
+      "dec": 28.0,
+      "lines": [
+        [
+          "alp_boo",
+          "eta_boo"
+        ],
+        [
+          "alp_boo",
+          "eps_boo"
+        ],
+        [
+          "eps_boo",
+          "del_boo"
+        ],
+        [
+          "del_boo",
+          "bet_boo"
+        ],
+        [
+          "bet_boo",
+          "gam_boo"
+        ],
+        [
+          "gam_boo",
+          "alp_boo"
+        ]
+      ]
+    },
+    {
+      "id": "vir",
+      "nameJa": "おとめ座",
+      "nameEn": "Virgo",
+      "iau": "Vir",
+      "ra": 13.166667,
+      "dec": -2.0,
+      "lines": [
+        [
+          "alp_vir",
+          "zet_vir"
+        ],
+        [
+          "zet_vir",
+          "eps_vir"
+        ],
+        [
+          "zet_vir",
+          "gam_vir"
+        ],
+        [
+          "alp_vir",
+          "gam_vir"
+        ]
+      ]
+    },
+    {
+      "id": "peg",
+      "nameJa": "ペガスス座",
+      "nameEn": "Pegasus",
+      "iau": "Peg",
+      "ra": 23.0,
+      "dec": 20.0,
+      "lines": [
+        [
+          "alp_peg",
+          "bet_peg"
+        ],
+        [
+          "bet_peg",
+          "alp_and"
+        ],
+        [
+          "alp_and",
+          "gam_peg"
+        ],
+        [
+          "gam_peg",
+          "alp_peg"
+        ],
+        [
+          "alp_peg",
+          "eps_peg"
+        ]
+      ]
+    },
+    {
+      "id": "and",
+      "nameJa": "アンドロメダ座",
+      "nameEn": "Andromeda",
+      "iau": "And",
+      "ra": 1.166667,
+      "dec": 36.0,
+      "lines": [
+        [
+          "alp_and",
+          "del_and"
+        ],
+        [
+          "del_and",
+          "bet_and"
+        ],
+        [
+          "bet_and",
+          "gam_and"
+        ]
+      ]
+    },
+    {
+      "id": "per",
+      "nameJa": "ペルセウス座",
+      "nameEn": "Perseus",
+      "iau": "Per",
+      "ra": 3.5,
+      "dec": 44.0,
+      "lines": [
+        [
+          "gam_per",
+          "alp_per"
+        ],
+        [
+          "alp_per",
+          "del_per"
+        ],
+        [
+          "del_per",
+          "eps_per"
+        ],
+        [
+          "eps_per",
+          "zet_per"
+        ],
+        [
+          "alp_per",
+          "bet_per"
+        ]
+      ]
+    },
+    {
+      "id": "cru",
+      "nameJa": "みなみじゅうじ座",
+      "nameEn": "Crux",
+      "iau": "Cru",
+      "ra": 12.5,
+      "dec": -60.0,
+      "lines": [
+        [
+          "gam_cru",
+          "alp_cru"
+        ],
+        [
+          "bet_cru",
+          "del_cru"
+        ]
+      ]
+    },
+    {
+      "id": "cen",
+      "nameJa": "ケンタウルス座",
+      "nameEn": "Centaurus",
+      "iau": "Cen",
+      "ra": 14.333333,
+      "dec": -60.5,
+      "lines": [
+        [
+          "alp_cen",
+          "bet_cen"
+        ]
+      ]
+    },
+    {
+      "id": "ari",
+      "nameJa": "おひつじ座",
+      "nameEn": "Aries",
+      "iau": "Ari",
+      "ra": 2.0,
+      "dec": 22.0,
+      "lines": [
+        [
+          "alp_ari",
+          "bet_ari"
+        ]
+      ]
+    },
+    {
+      "id": "oph",
+      "nameJa": "へびつかい座",
+      "nameEn": "Ophiuchus",
+      "iau": "Oph",
+      "ra": 17.366667,
+      "dec": -2.0,
+      "lines": [
+        [
+          "alp_oph",
+          "eta_oph"
+        ]
+      ]
+    },
+    {
+      "id": "dra",
+      "nameJa": "りゅう座（頭部）",
+      "nameEn": "Draco",
+      "iau": "Dra",
+      "ra": 17.716667,
+      "dec": 52.0,
+      "lines": [
+        [
+          "gam_dra",
+          "bet_dra"
+        ]
+      ]
+    }
+  ],
+  "dso": [
+    {
+      "id": "M1",
+      "nameJa": "かに星雲",
+      "nameEn": "Crab Nebula (M1)",
+      "dsoType": "超新星残骸",
+      "con": "Tau",
+      "ra": 5.575556,
+      "dec": 22.014444,
+      "mag": 8.4,
+      "sizeArcmin": 6.0,
+      "desc": "1054年の超新星爆発の残骸"
+    },
+    {
+      "id": "M8",
+      "nameJa": "干潟星雲",
+      "nameEn": "Lagoon Nebula (M8)",
+      "dsoType": "散光星雲",
+      "con": "Sgr",
+      "ra": 18.060278,
+      "dec": -24.386667,
+      "mag": 6.0,
+      "sizeArcmin": 90.0,
+      "desc": "いて座の明るい輝線星雲"
+    },
+    {
+      "id": "M13",
+      "nameJa": "ヘルクレス座球状星団",
+      "nameEn": "Hercules Globular Cluster (M13)",
+      "dsoType": "球状星団",
+      "con": "Her",
+      "ra": 16.694722,
+      "dec": 36.460278,
+      "mag": 5.8,
+      "sizeArcmin": 20.0,
+      "desc": "北天最大級の壮大な球状星団"
+    },
+    {
+      "id": "M16",
+      "nameJa": "わし星雲",
+      "nameEn": "Eagle Nebula (M16)",
+      "dsoType": "散光星雲",
+      "con": "Ser",
+      "ra": 18.313333,
+      "dec": -13.816667,
+      "mag": 6.0,
+      "sizeArcmin": 7.0,
+      "desc": "「創造の柱」で有名な星雲"
+    },
+    {
+      "id": "M17",
+      "nameJa": "オメガ星雲（白鳥星雲）",
+      "nameEn": "Omega Nebula (M17)",
+      "dsoType": "散光星雲",
+      "con": "Sgr",
+      "ra": 18.340556,
+      "dec": -16.176667,
+      "mag": 6.0,
+      "sizeArcmin": 11.0,
+      "desc": "いて座の明るい輝線星雲"
+    },
+    {
+      "id": "M20",
+      "nameJa": "三裂星雲",
+      "nameEn": "Trifid Nebula (M20)",
+      "dsoType": "散光星雲",
+      "con": "Sgr",
+      "ra": 18.039722,
+      "dec": -23.03,
+      "mag": 6.3,
+      "sizeArcmin": 28.0,
+      "desc": "暗黒帯で3つに分かれた星雲"
+    },
+    {
+      "id": "M22",
+      "nameJa": "いて座球状星団",
+      "nameEn": "Sagittarius Cluster (M22)",
+      "dsoType": "球状星団",
+      "con": "Sgr",
+      "ra": 18.606667,
+      "dec": -23.904722,
+      "mag": 5.1,
+      "sizeArcmin": 32.0,
+      "desc": "全天屈指の明るく大きな球状星団"
+    },
+    {
+      "id": "M27",
+      "nameJa": "あれい状星雲",
+      "nameEn": "Dumbbell Nebula (M27)",
+      "dsoType": "惑星状星雲",
+      "con": "Vul",
+      "ra": 19.993333,
+      "dec": 22.721111,
+      "mag": 7.5,
+      "sizeArcmin": 8.0,
+      "desc": "双眼鏡でも狙いやすい惑星状星雲"
+    },
+    {
+      "id": "M31",
+      "nameJa": "アンドロメダ銀河",
+      "nameEn": "Andromeda Galaxy (M31)",
+      "dsoType": "銀河",
+      "con": "And",
+      "ra": 0.712222,
+      "dec": 41.269167,
+      "mag": 3.4,
+      "sizeArcmin": 178.0,
+      "desc": "肉眼で見える最も遠い天体のひとつ"
+    },
+    {
+      "id": "M33",
+      "nameJa": "さんかく座銀河",
+      "nameEn": "Triangulum Galaxy (M33)",
+      "dsoType": "銀河",
+      "con": "Tri",
+      "ra": 1.564167,
+      "dec": 30.660278,
+      "mag": 5.7,
+      "sizeArcmin": 73.0,
+      "desc": "局所銀河群で3番目に大きい渦巻銀河"
+    },
+    {
+      "id": "M35",
+      "nameJa": "ふたご座散開星団",
+      "nameEn": "Shoe-Buckle Cluster (M35)",
+      "dsoType": "散開星団",
+      "con": "Gem",
+      "ra": 6.148333,
+      "dec": 24.333333,
+      "mag": 5.3,
+      "sizeArcmin": 28.0,
+      "desc": "ふたご座の足元にある美しい散開星団"
+    },
+    {
+      "id": "M42",
+      "nameJa": "オリオン大星雲",
+      "nameEn": "Orion Nebula (M42)",
+      "dsoType": "散光星雲",
+      "con": "Ori",
+      "ra": 5.588056,
+      "dec": -5.391111,
+      "mag": 4.0,
+      "sizeArcmin": 85.0,
+      "desc": "肉眼でもぼんやり見える冬の代表的星雲"
+    },
+    {
+      "id": "M44",
+      "nameJa": "プレセペ星団",
+      "nameEn": "Beehive Cluster (M44)",
+      "dsoType": "散開星団",
+      "con": "Cnc",
+      "ra": 8.673333,
+      "dec": 19.983333,
+      "mag": 3.7,
+      "sizeArcmin": 95.0,
+      "desc": "かに座中央の肉眼で見える散開星団"
+    },
+    {
+      "id": "M45",
+      "nameJa": "プレアデス星団（すばる）",
+      "nameEn": "Pleiades (M45)",
+      "dsoType": "散開星団",
+      "con": "Tau",
+      "ra": 3.783333,
+      "dec": 24.116667,
+      "mag": 1.6,
+      "sizeArcmin": 110.0,
+      "desc": "肉眼で輝く冬の代表的な散開星団"
+    },
+    {
+      "id": "M51",
+      "nameJa": "子持ち銀河",
+      "nameEn": "Whirlpool Galaxy (M51)",
+      "dsoType": "銀河",
+      "con": "CVn",
+      "ra": 13.498056,
+      "dec": 47.195278,
+      "mag": 8.4,
+      "sizeArcmin": 11.2,
+      "desc": "伴銀河を伴う美しい正面渦巻銀河"
+    },
+    {
+      "id": "M57",
+      "nameJa": "リング星雲（環状星雲）",
+      "nameEn": "Ring Nebula (M57)",
+      "dsoType": "惑星状星雲",
+      "con": "Lyr",
+      "ra": 18.893056,
+      "dec": 33.029167,
+      "mag": 8.8,
+      "sizeArcmin": 1.4,
+      "desc": "こと座にあるドーナツ状の惑星状星雲"
+    },
+    {
+      "id": "M63",
+      "nameJa": "ひまわり銀河",
+      "nameEn": "Sunflower Galaxy (M63)",
+      "dsoType": "銀河",
+      "con": "CVn",
+      "ra": 13.263611,
+      "dec": 42.029167,
+      "mag": 8.6,
+      "sizeArcmin": 12.6,
+      "desc": "りょうけん座の渦巻銀河"
+    },
+    {
+      "id": "M64",
+      "nameJa": "黒眼銀河",
+      "nameEn": "Black Eye Galaxy (M64)",
+      "dsoType": "銀河",
+      "con": "Com",
+      "ra": 12.945556,
+      "dec": 21.682778,
+      "mag": 8.5,
+      "sizeArcmin": 10.7,
+      "desc": "核付近に濃い暗黒帯を持つ銀河"
+    },
+    {
+      "id": "M78",
+      "nameJa": "M78反射星雲",
+      "nameEn": "Casper the Friendly Ghost (M78)",
+      "dsoType": "散光星雲",
+      "con": "Ori",
+      "ra": 5.779444,
+      "dec": 0.013889,
+      "mag": 8.3,
+      "sizeArcmin": 8.0,
+      "desc": "オリオン座で最も明るい反射星雲"
+    },
+    {
+      "id": "M81",
+      "nameJa": "ボーデの銀河",
+      "nameEn": "Bode's Galaxy (M81)",
+      "dsoType": "銀河",
+      "con": "UMa",
+      "ra": 9.925833,
+      "dec": 69.065278,
+      "mag": 6.9,
+      "sizeArcmin": 26.9,
+      "desc": "おおぐま座の明るいグランドデザイン銀河"
+    },
+    {
+      "id": "M82",
+      "nameJa": "葉巻銀河",
+      "nameEn": "Cigar Galaxy (M82)",
+      "dsoType": "銀河",
+      "con": "UMa",
+      "ra": 9.931111,
+      "dec": 69.679444,
+      "mag": 8.4,
+      "sizeArcmin": 11.2,
+      "desc": "M81とペアで楽しめるスターバースト銀河"
+    },
+    {
+      "id": "M92",
+      "nameJa": "M92球状星団",
+      "nameEn": "M92 Globular Cluster",
+      "dsoType": "球状星団",
+      "con": "Her",
+      "ra": 17.285278,
+      "dec": 43.136389,
+      "mag": 6.3,
+      "sizeArcmin": 14.0,
+      "desc": "M13に近い明るい球状星団"
+    },
+    {
+      "id": "M101",
+      "nameJa": "回転花火銀河",
+      "nameEn": "Pinwheel Galaxy (M101)",
+      "dsoType": "銀河",
+      "con": "UMa",
+      "ra": 14.053611,
+      "dec": 54.348889,
+      "mag": 7.9,
+      "sizeArcmin": 28.8,
+      "desc": "おおぐま座の大型正面渦巻銀河"
+    },
+    {
+      "id": "M104",
+      "nameJa": "ソンブレロ銀河",
+      "nameEn": "Sombrero Galaxy (M104)",
+      "dsoType": "銀河",
+      "con": "Vir",
+      "ra": 12.666389,
+      "dec": -11.623056,
+      "mag": 8.0,
+      "sizeArcmin": 9.0,
+      "desc": "暗黒帯が帽子のように見える有名銀河"
+    },
+    {
+      "id": "NGC869",
+      "nameJa": "二重星団（h-χ）",
+      "nameEn": "Double Cluster (NGC 869/884)",
+      "dsoType": "散開星団",
+      "con": "Per",
+      "ra": 2.316667,
+      "dec": 57.15,
+      "mag": 3.7,
+      "sizeArcmin": 60.0,
+      "desc": "ペルセウス座とカシオペヤ座の間の双子星団"
+    }
+  ]
+}
